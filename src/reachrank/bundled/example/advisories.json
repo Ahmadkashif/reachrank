@@ -1,0 +1,5 @@
+[
+ {"id": "MADE-UP-1", "package": "tinyparse", "version": "1.0", "summary": "Very long fields make the reader slow", "severity": 5.3, "commits": [], "aliases": [], "named": ["tinyparse:Reader.field"]},
+ {"id": "MADE-UP-2", "package": "tinyparse", "version": "1.0", "summary": "Macros can run any code", "severity": 9.8, "commits": [], "aliases": [], "named": ["tinyparse:load_macro"]},
+ {"id": "MADE-UP-3", "package": "oldzip", "version": "2.1", "summary": "Archives can write outside their folder", "severity": 9.1, "commits": [], "aliases": [], "named": ["oldzip:unpack"]}
+]

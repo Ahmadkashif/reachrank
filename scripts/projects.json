@@ -1,0 +1,14 @@
+{"date": "2022-03-01", "round": "3",
+ "projects": [
+  {"name": "httpie", "set": "design", "repo": "httpie/httpie", "ref": "3.0.2", "app": "httpie", "tests": "tests", "extra": ["pytest-httpbin", "responses", "requests-toolbelt"]},
+  {"name": "cookiecutter", "set": "design", "repo": "cookiecutter/cookiecutter", "ref": "1.7.3", "app": "cookiecutter", "tests": "tests", "extra": ["freezegun", "pytest-mock"]},
+  {"name": "httpbin", "set": "design", "repo": "postmanlabs/httpbin", "ref": "v0.7.0", "app": "httpbin", "tests": "test_httpbin.py", "extra": []},
+  {"name": "datasette", "set": "held out", "repo": "simonw/datasette", "ref": "0.60.2", "app": "datasette", "tests": "tests", "extra": ["pytest-asyncio", "beautifulsoup4", "pytest-timeout", "trustme", "cogapp", "blacken-docs", "setuptools"]},
+  {"name": "twine", "set": "held out", "repo": "pypa/twine", "ref": "3.8.0", "app": "twine", "tests": "tests", "extra": ["pretend", "jaraco.envs", "munch", "portend", "pypiserver", "pytest-socket", "build", "setuptools"]},
+  {"name": "mkdocs", "set": "held out", "repo": "mkdocs/mkdocs", "ref": "1.2.3", "app": "mkdocs", "tests": "unittest", "extra": ["babel"]},
+  {"name": "streamlink", "set": "held out", "repo": "streamlink/streamlink", "ref": "3.1.1", "app": "src", "tests": "tests", "extra": ["requests-mock", "freezegun", "mock"]},
+  {"name": "pelican", "set": "held out", "repo": "getpelican/pelican", "ref": "4.7.1", "app": "pelican", "tests": "pelican/tests", "extra": ["markdown", "beautifulsoup4", "lxml", "typogrify"]},
+  {"name": "nbconvert", "set": "held out", "repo": "jupyter/nbconvert", "ref": "6.4.2", "app": "nbconvert", "tests": "nbconvert", "extra": ["ipykernel", "ipywidgets"]},
+  {"name": "jupyter_server", "set": "held out", "repo": "jupyter-server/jupyter_server", "ref": "v1.13.5", "app": "jupyter_server", "tests": "jupyter_server/tests", "extra": ["pytest-tornasync", "pytest-console-scripts", "ipykernel", "pytest-timeout", "requests"]},
+  {"name": "isso", "set": "held out", "repo": "posativ/isso", "ref": "0.12.5", "app": "isso", "tests": "isso/tests", "extra": ["setuptools"]}
+ ]}

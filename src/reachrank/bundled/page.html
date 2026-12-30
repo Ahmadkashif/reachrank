@@ -1,0 +1,46 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>reachrank: which holes can your code reach?</title>
+<style>
+:root{--ink:#22180a;--mustard:#f0b92d;--deep:#a3341c;--soft:#6a5b41;--pale:#fff7e0}
+*,*:before,*:after{box-sizing:border-box}body{margin:0;background:var(--mustard);color:var(--ink);font:17px/1.5 "Rockwell","Roboto Slab","Bitstream Charter",Charter,Cambria,Georgia,serif}
+main{max-width:1120px;margin:auto;padding:44px 28px 60px}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,6.4vw,76px);line-height:.98;letter-spacing:-.03em;max-width:14ch;text-wrap:balance}
+.lead{max-width:60ch;font-size:19px;margin:18px 0 34px}h2{font-size:clamp(27px,3.6vw,38px);letter-spacing:-.02em;line-height:1.1;margin:64px 0 10px;text-wrap:balance}.t{max-width:66ch;margin-bottom:18px}
+.strip{margin:18px 0 6px}.strip h3{font-size:18px;margin-bottom:6px}.sq{display:grid;grid-template-columns:repeat(auto-fill,minmax(17px,1fr));gap:4px}.sq i{aspect-ratio:1;border:2px solid var(--ink)}.sq i.on{background:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:14px}.key span{display:flex;align-items:center;gap:8px}.key i{width:17px;height:17px;border:2px solid var(--ink)}.key i.on{background:var(--ink)}
+.box{background:var(--pale);padding:24px 26px 30px}label{font-weight:700;display:block;margin-bottom:6px}select{font:inherit;min-height:48px;width:100%;max-width:440px;padding:6px 12px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:0}
+select:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}.sum{margin:16px 0 6px}.g{margin-top:24px}.g h3{display:flex;gap:12px;align-items:baseline;font-size:21px;line-height:1.25;border-bottom:4px solid var(--ink);padding-bottom:6px}.g h3 b{font-size:30px;min-width:1.3em}
+.g.called h3{border-color:var(--deep);color:var(--deep)}details{border-bottom:1px solid #d8c594}summary{display:grid;grid-template-columns:150px 1fr 110px;gap:16px;padding:10px 0;cursor:pointer;min-height:44px;align-items:baseline;list-style:none}summary::-webkit-details-marker{display:none}summary b{overflow-wrap:anywhere}summary span:last-child{text-align:right;color:var(--soft);white-space:nowrap}
+.in{padding:2px 0 16px}.in p{color:var(--soft)}ol{list-style:none;margin:8px 0 0;padding:0}ol li{padding:5px 0 5px 22px;position:relative;overflow-wrap:anywhere;font-size:16px}ol li:before{content:"";position:absolute;left:4px;top:0;bottom:0;width:4px;background:var(--ink)}ol li:first-child:before{top:14px}ol li:last-child:before{bottom:calc(100% - 14px)}ol li:after{content:"";position:absolute;left:0;top:11px;width:12px;height:12px;background:var(--ink)}ol li:last-child:after{background:var(--deep)}ol li:last-child{font-weight:700}
+button{font:inherit;min-height:44px;padding:6px 16px;margin-top:12px;background:none;border:2px solid var(--ink);color:var(--ink);cursor:pointer}.end ul{margin:0;padding-left:20px;max-width:70ch}.end li{margin:8px 0}
+@media(max-width:640px){main{padding:30px 16px 44px}.box{margin:0 -16px;padding:20px 16px 26px}summary{grid-template-columns:1fr auto;gap:2px 12px}summary span:nth-child(2){grid-column:1/-1;grid-row:2}}
+</style></head><body><main>
+<h1>Which holes can your code reach?</h1>
+<p class=lead>A scan lists every known security hole in the packages you use. reachrank follows the calls from your code into those packages, and puts the holes it can reach first.</p>
+<div class=strip><h3>Sorted by severity, as most tools do</h3><div class=sq id=severity role=img aria-label="Of the first {{TOP}} findings by severity, {{TOPSEV}} hold a function that ran."></div></div>
+<div class=strip style="margin-top:22px"><h3>Sorted by reach</h3><div class=sq id=reach role=img aria-label="Of the first {{TOP}} findings by reach, {{TOPREACH}} hold a function that ran."></div></div>
+<div class=key><span><i class=on></i>The unsafe function ran</span><span><i></i>It did not run in the tests</span></div>
+<p class=t style="margin-top:16px">Each square is a hole found in one of eight open source projects. To check the order, each project's own tests were run and every function call was recorded. Of the first {{TOP}} by reach, {{TOPREACH}} ran. Of the first {{TOP}} by severity, {{TOPSEV}} ran.</p>
+<h2>See a real project</h2>
+<div class=box><label for=pick>Project</label><select id=pick></select><div id=list></div></div>
+<h2>How much does it miss?</h2>
+<p class=t>Reading code cannot see everything. In the eight projects, {{RANFN}} package functions ran under the project's code. reachrank had called {{MISS}} of them unreachable, between {{BEST}} and {{WORST}} by project. Examples are plug-ins that a package loads by name, and code that a template engine writes while it runs.</p>
+<p class=t>None of the {{RAN}} holes that ran was called unreachable. That is a small number, so it is not a promise.</p>
+<div class=end><h2>What to keep in mind</h2><ul>
+<li>Only {{UNREACHED}} of the {{ALL}} findings could be set aside as not reached. The gain is in the order, and not in a much shorter list.</li>
+<li>For {{UNKNOWN}} of the {{ALL}}, the unsafe function is not known, because the advisory links no fix or the fix is not in Python. They are not in the squares above.</li>
+<li>A function that did not run in the tests may still run in use. The squares show what is certain to run, and not what is safe.</li>
+<li>Reached does not mean that an attacker can use it. That also depends on settings and on the input.</li>
+<li>Unsafe functions are taken from the code that each fix changed. A fix can also touch code that was safe.</li>
+<li>The projects use package versions as of {{DATE}}, checked against advisories fetched on {{FETCHED}}. They say nothing about the projects today.</li>
+<li>Advisories: GitHub Advisory Database and PyPI Advisory Database, through OSV, CC BY 4.0. This is not security advice.</li></ul></div>
+</main><script>
+const D={{DATA}},el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},$=i=>document.getElementById(i);
+for(const k of ['severity','reach'])for(const c of D.squares[k])$(k).append(el('i',c==='1'?'on':''));
+D.projects.forEach((p,i)=>{const o=el('option',0,p.name+' '+p.ref.replace(/^v/,''));o.value=i;$('pick').append(o)});
+function row(f){const d=el('details'),s=el('summary');s.append(el('b',0,f.package+' '+f.version),el('span',0,f.summary),el('span',0,f.severity==null?'no score':'severity '+f.severity.toFixed(1)));const n=el('div','in');
+if(f.path.length){n.append(el('p',0,'How your code gets there:'));const o=el('ol');f.path.forEach(x=>o.append(el('li',0,x)));n.append(o)}else n.append(el('p',0,f.functions.length?'Unsafe function: '+f.functions.join(', '):'The advisory does not lead to a Python function.'));
+n.append(el('p',0,f.id+(f.functions.length?(f.ran?'. The unsafe function ran in the project\'s tests.':'. The unsafe function did not run in the project\'s tests.'):'')));d.append(s,n);return d}
+function show(){const p=D.projects[$('pick').value],b=$('list');b.replaceChildren(el('p','sum',p.findings.length+' findings. '+p.reached.toLocaleString('en-US')+' of '+p.functions.toLocaleString('en-US')+' package functions can be reached.'+(p.set==='design'?' This project was used to design the method, so it is not in the squares above.':'')));let first=true;
+for(const [g,t] of Object.entries(D.groups)){const r=p.findings.filter(f=>f.group===g);if(!r.length)continue;const s=el('section','g '+g),h=el('h3');h.append(el('b',0,r.length),el('span',0,t));s.append(h);r.forEach((f,i)=>{const d=row(f);if(first){d.open=true;first=false}if(i>=5)d.hidden=true;s.append(d)});
+if(r.length>5){const x=el('button',0,'Show all '+r.length);x.onclick=()=>{s.querySelectorAll('details').forEach(d=>d.hidden=false);x.remove()};s.append(x)}b.append(s)}}
+$('pick').value=D.projects.findIndex(p=>p.name==='jupyter_server');$('pick').onchange=show;show();
+</script></body></html>
